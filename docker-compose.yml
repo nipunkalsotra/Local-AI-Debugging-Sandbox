@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  sandbox:
+    build: .                 # Build using the Dockerfile in this folder
+    container_name: debug_box
+    command: tail -f /dev/null # Keep it alive waiting for instructions
+    
+    # --- SECURITY GATING ---
+    network_mode: none       # No Internet Access
+    mem_limit: 512m          # Hard RAM Limit
+    cpus: 0.5                # Max 50% of 1 CPU core
+    
